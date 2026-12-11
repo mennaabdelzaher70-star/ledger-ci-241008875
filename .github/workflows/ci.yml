@@ -14,18 +14,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Run quality gate
+      - name: Stage 1 - Run CI Quality Gate
         run: bash scripts/check_ledger.sh
 
-      - name: Generate report
+      - name: Stage 2 - Generate Payment Ledger Audit Report
         run: |
           bash scripts/generate_ledger.sh batches > REPORT.md
+          cat REPORT.md
           cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload payment ledger report
-        uses: actions/upload-artifact@v4
+      - name: Stage 3 - Upload Report Artifact
+        uses: actions/upload-artifact@v7
         with:
           name: payment-ledger-report
           path: REPORT.md
